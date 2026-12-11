@@ -2,9 +2,9 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import {
   Building2,
-  HandCoins,
+  Leaf,
   Rocket,
-  UserRound,
+  Sprout,
   type LucideIcon,
 } from "lucide-react";
 import { Grille } from "@/components/ui/Grille";
@@ -128,15 +128,17 @@ export function Itineraire({
   );
 }
 
-const icones: LucideIcon[] = [Rocket, HandCoins, Building2, UserRound];
+const icones: LucideIcon[] = [Sprout, Rocket, Building2, Leaf];
 
 /** « Le programme » : types de rencontres en cartes, et secteurs visés. */
 export function Rencontres({
   rencontres,
+  intro,
   secteurs,
   avecAncre,
 }: {
   rencontres: NonNullable<Evenement["rencontres"]>;
+  intro?: string;
   secteurs?: string;
   avecAncre: boolean;
 }) {
@@ -150,7 +152,7 @@ export function Rencontres({
         <span id="rencontres-titre">Le programme</span>
       </Surtitre>
       <p className="mt-3 font-titre text-2xl leading-snug font-medium tracking-[-0.02em] text-sapin">
-        Des rencontres choisies par les étudiants.
+        {typo(intro ?? "Des rencontres choisies par les étudiants.")}
       </p>
       <ul data-reveal="liste" className="mt-8 grid gap-3 sm:grid-cols-2">
         {rencontres.map((rencontre, i) => {
@@ -172,10 +174,7 @@ export function Rencontres({
         })}
       </ul>
       {secteurs && (
-        <p className="mt-6 text-[15px]">
-          <span className="font-medium text-sapin">Secteurs visés :</span>{" "}
-          {secteurs}
-        </p>
+        <p className="mt-6 text-[15px]">{typo(secteurs)}</p>
       )}
     </section>
   );

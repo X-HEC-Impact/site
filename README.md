@@ -81,7 +81,7 @@ Deuxième paragraphe (séparé par une ligne vide).`,
 | `thematiques` | cartes de thématiques |
 | `programme` | programme heure par heure (`quand` / `quoi`) |
 | `etapes` | itinéraire numéroté (utilisé pour la LEX) |
-| `rencontres`, `secteurs` | types de rencontres (LEX) |
+| `rencontresIntro`, `rencontres`, `secteurs` | « Le programme » (LEX) : phrase sous le titre, cartes, phrase sous les cartes |
 | `intervenants`, `intervenantsNote` | intervenants et jury |
 | `partenaires` | logos des partenaires de l'événement |
 | `soutien` | bloc « Soutenir le projet » : budget, niveaux, contact (LEX) |

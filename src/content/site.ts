@@ -68,7 +68,7 @@ export const formats: Record<
 
 export const annonce = {
   afficher: false,
-  texte: 'Prochain événement : LEX Europe, avril 2027.',
+  texte: 'Prochain événement : LEX Europe, du 5 au 16 avril 2027.',
   libelleLien: 'Découvrir',
   lien: '/evenements/lex-europe',
 };
@@ -201,6 +201,9 @@ export type Evenement = {
   chiffres?: { valeur: string; libelle: string }[];
   etapes?: { ville: string; texte: string }[];
   rencontres?: { titre: string; texte: string }[];
+  /** Phrase sous le titre « Le programme ». */
+  rencontresIntro?: string;
+  /** Phrase sous les cartes « Le programme ». */
   secteurs?: string;
   soutien?: Soutien;
   /** Thématiques de l'événement (cartes pastel). */
@@ -233,15 +236,16 @@ export const evenements: Evenement[] = [
     type: 'lex',
     titre: 'LEX Europe',
     entete: { src: '/images/accueil/paysage.webp', position: '50% 22%' },
-    date: '2027-04',
+    date: '2027-04-05',
+    dateFin: '2027-04-16',
     lieu: 'Lille · Amsterdam · Munich · Zurich · Milan',
     accroche:
       '5 pays · 10 jours · 10 étudiants du Master X-HEC Entrepreneurs, en train au départ de Paris.',
-    description: `Une Learning Expedition organisée de A à Z par les étudiants du Master X-HEC Entrepreneurs, à la découverte de l’écosystème startup européen et à la rencontre de ses acteurs majeurs. Un projet entrepreneurial en soi : on démarche, on négocie, on s’adapte.
+    description: `L’Europe, l’avenir de l’écosystème startup : nous partons l’explorer. Une Learning Expedition organisée de A à Z par les étudiants du Master X-HEC Entrepreneurs. Un projet entrepreneurial en soi : on démarche, on négocie, on s’adapte.
 
-Pourquoi l’Europe ? L’Union européenne fait de l’innovation et de la compétitivité la clé de son indépendance. Avec le Pacte vert et la neutralité carbone visée en 2050, elle fait naître les startups de demain. Talents, grandes écoles, fonds et industriels : chaque pays apporte ses atouts, à quelques heures de train.
+L’Europe, moteur des startups de demain. Souveraineté, transition écologique, talents : c’est l’écosystème où nous voulons entreprendre.
 
-Un voyage à faible impact carbone : 19,3 kg de CO₂e par étudiant pour 10 jours en train, contre plus de 3 000 kg pour un vol transatlantique.`,
+Un voyage à faible impact carbone : 19,3 kg de CO₂e par étudiant pour 10 jours en train, contre plus de 3 000 kg pour un aller-retour transatlantique.`,
     chiffres: [
       { valeur: '10', libelle: 'étudiants X-HEC Entrepreneurs' },
       { valeur: '5', libelle: 'pays traversés' },
@@ -255,27 +259,30 @@ Un voyage à faible impact carbone : 19,3 kg de CO₂e par étudiant pour 10 jou
       { ville: 'Zurich', texte: 'ETH Zurich, l’école polytechnique fédérale suisse.' },
       { ville: 'Milan', texte: 'PoliHub, pôle d’innovation du Politecnico di Milano.' },
     ],
+    rencontresIntro: 'Des rencontres ciblées dans 5 pays, avec plus de 25 organisations.',
     rencontres: [
-      { titre: 'Incubateurs', texte: 'Comment chaque pays fait-il naître ses startups ?' },
-      { titre: 'Fonds d’investissement', texte: 'Comment s’organisent les financements à l’échelle européenne ?' },
-      { titre: 'Entreprises et startups', texte: 'Des visites dans les secteurs dynamiques et stratégiques.' },
-      { titre: 'Entrepreneurs', texte: 'Échanger avec des fondateurs et des repreneurs inspirants.' },
+      { titre: 'Incubateurs', texte: 'Comment chaque pays fait naître ses startups.' },
+      { titre: 'Startups', texte: 'Les pépites tech et deeptech de demain.' },
+      { titre: 'Grands groupes', texte: 'Des leaders européens qui se réinventent.' },
+      { titre: 'Impact', texte: 'Concilier croissance et impact positif.' },
     ],
-    secteurs: 'impact, tech, food, retail, logistique, mode, santé, défense…',
+    secteurs:
+      'Et à chaque étape : fonds d’investissement et entrepreneurs, de l’impact à la tech, la food ou la défense.',
     inscriptionsOuvertes: false,
     reserveA: 'Ce voyage est réservé aux étudiants du Master X-HEC Entrepreneurs.',
     // Bloc « Soutenir le projet » (repris du dossier de partenariat).
     soutien: {
       titre: 'Soutenir',
       titreSuite: 'la LEX Europe.',
-      intro: 'Nous avons besoin de 25 000 € pour ce voyage.',
+      intro: 'Nous avons besoin de 20 000 € pour ce voyage.',
       budget: [
-        { poste: 'Hébergement', couvre: '10 nuits pour 10 étudiants', montant: '8 500 €', part: '34 %' },
-        { poste: 'Transport en train', couvre: 'Paris, 5 villes, retour à Paris', montant: '6 000 €', part: '24 %' },
-        { poste: 'Repas', couvre: 'Pendant les 10 jours', montant: '5 000 €', part: '20 %' },
-        { poste: 'Organisation', couvre: 'Transports locaux, tables rondes, photo et vidéo', montant: '5 500 €', part: '22 %' },
+        { poste: 'Hébergement', couvre: '10 nuits en auberge', montant: '6 400 €', part: '32 %' },
+        { poste: 'Transport en train', couvre: 'Pass Interrail, 5 villes', montant: '4 400 €', part: '22 %' },
+        { poste: 'Repas', couvre: 'Pendant les 10 jours', montant: '4 600 €', part: '23 %' },
+        { poste: 'Organisation', couvre: 'Transports locaux, merch, carnet', montant: '2 600 €', part: '13 %' },
+        { poste: 'Imprévus', couvre: 'Marge de sécurité (10 %)', montant: '2 000 €', part: '10 %' },
       ],
-      total: { montant: '25 000 €', part: '100 %' },
+      total: { montant: '20 000 €', part: '100 %' },
       avantages: [
         {
           titre: 'Visibilité',
@@ -320,9 +327,8 @@ Un voyage à faible impact carbone : 19,3 kg de CO₂e par étudiant pour 10 jou
           nom: 'Partenaire principal',
           montant: '10 000 €',
           avantages: [
-            'Votre nom associé au voyage',
-            'Restitution du voyage devant vos équipes',
-            'Cocktail de networking avant le départ',
+            'Organisation d’un travail de groupe et restitution dans vos locaux : 10 étudiants d’X-HEC Entrepreneurs pour analyser l’enjeu de votre choix',
+            'Rencontre dans vos locaux sur le trajet',
           ],
         },
       ],

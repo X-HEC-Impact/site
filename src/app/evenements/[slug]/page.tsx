@@ -127,6 +127,7 @@ export default async function PageEvenement({
             {evenement.rencontres && evenement.rencontres.length > 0 && (
               <Rencontres
                 rencontres={evenement.rencontres}
+                intro={evenement.rencontresIntro}
                 secteurs={evenement.secteurs}
                 avecAncre={!evenement.programme?.length}
               />
